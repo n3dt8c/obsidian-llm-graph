@@ -4,7 +4,7 @@ agent: openai
 
 # Agent OpenAI
 
-- [[Home]]
+- [[Model Evaluation]]
 - [[Agent Notes]]
 - [[Agent Gemini]]
 - [[Skills Guide]]

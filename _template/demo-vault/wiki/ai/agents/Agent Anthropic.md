@@ -4,7 +4,7 @@ agent: claude
 
 # Agent Anthropic
 
-- [[Home]]
+- [[Prompt Design]]
 - [[Agent Copilot]]
 - [[Agent Notes]]
 - [[Skills Guide]]

@@ -1,0 +1,16 @@
+{
+  "groups": {
+    "groups": [
+      { "query": "wiki/mensch/privat/", "color": "#F85149" },
+      { "query": "wiki/mensch/public/", "color": "#3FB950" },
+      { "query": "wiki/ai/", "color": "#38BDF8" }
+    ]
+  },
+  "nodeIcons": {
+    "Home.md": "🧠"
+  },
+  "display": {
+    "nodeSize": 5,
+    "linkThickness": 3
+  }
+}

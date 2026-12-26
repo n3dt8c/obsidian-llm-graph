@@ -1,5 +1,0 @@
-# Writing
-
-- [[Projects]]
-- [[Notes]]
-- [[Templates]]

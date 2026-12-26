@@ -31,16 +31,15 @@ ROADMAP.md
 
 # Template demo vault: track its curated .obsidian config (not workspace state)
 !_template/demo-vault/.obsidian/
+_template/demo-vault/.obsidian/*
 !_template/demo-vault/.obsidian/appearance.json
 !_template/demo-vault/.obsidian/community-plugins.json
 !_template/demo-vault/.obsidian/plugins/
-!_template/demo-vault/.obsidian/plugins/llm-3d-graph/
-!_template/demo-vault/.obsidian/plugins/llm-3d-graph/data.json
-!_template/demo-vault/.obsidian/plugins/llm-3d-graph/manifest.json
-!_template/demo-vault/.obsidian/plugins/llm-3d-graph/styles.css
-_template/demo-vault/.obsidian/workspace*.json
-_template/demo-vault/.obsidian/app.json
-_template/demo-vault/.obsidian/core-plugins.json
+_template/demo-vault/.obsidian/plugins/*
+!_template/demo-vault/.obsidian/plugins/obsidian-llm-graph/
+_template/demo-vault/.obsidian/plugins/obsidian-llm-graph/*
+!_template/demo-vault/.obsidian/plugins/obsidian-llm-graph/manifest.json
+!_template/demo-vault/.obsidian/plugins/obsidian-llm-graph/styles.css
 
 # raw gallery captures (script inputs, not shipped)
 docs/res/raw/

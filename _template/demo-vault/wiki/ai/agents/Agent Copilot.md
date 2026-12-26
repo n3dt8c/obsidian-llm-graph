@@ -1,11 +1,11 @@
 ---
-agent: gemini
+agent: copilot
 ---
 
-# Agent Gemini
+# Agent Copilot
 
-- [[Home]]
-- [[Agent OpenAI]]
+- [[Tool Use]]
 - [[Agent OpenCode]]
+- [[Agent Anthropic]]
 - [[Agent Notes]]
 - [[Skills Guide]]

@@ -4,7 +4,7 @@ agent: opencode
 
 # Agent OpenCode
 
-- [[Home]]
+- [[Tool Use]]
 - [[Agent Gemini]]
 - [[Agent Copilot]]
 - [[Agent Notes]]

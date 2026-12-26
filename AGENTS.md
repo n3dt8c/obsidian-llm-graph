@@ -70,7 +70,11 @@ turned into its own product since v1.1.0 on the upstream v1.0.5 baseline.
    gitignored on purpose.
 8. **Plugin settings live in the vault's `data.json`** (gitignored,
    never committed). The install script preserves it — never wipe a
-   plugin folder without preserving `data.json` first.
+   plugin folder without preserving `data.json` first. Only the bundled
+   `_template/demo-vault/` receives `_template/demo-settings.json` on
+   first install. Keep its three groups aligned with the examples:
+   `wiki/mensch/privat/` red, `wiki/mensch/public/` green, `wiki/ai/`
+   cyan blue. Projects and ideas have no dedicated color.
 9. **Badge/color priority is a feature, not a detail:** manual badge >
    `agent:` asset > folder rules > generic. Per-note color overrides
    (`nodeColors`) win over color groups. Keep this order when touching
@@ -118,6 +122,7 @@ Obsidian loads PROD from the plugin folder (`main.js`, `manifest.json`,
 npm run build                                   # type-check + bundle -> ./main.js
 ./scripts/copy_to_vault.sh <vault>              # install files, preserve data.json
 # or: npm run build:copy                        # build + install to the demo vault
+node --test scripts/test-demo.mjs               # verify preset, preservation and links
 ```
 
 - After changing plugin code: full Obsidian **restart** beats Cmd+R
