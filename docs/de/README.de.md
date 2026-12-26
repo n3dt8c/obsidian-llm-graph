@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../res/banner-v6.png" alt="Obsidian LLM Graph" width="880">
+<img src="../res/banner-v7.png" alt="Obsidian LLM Graph" width="880">
 
 # Obsidian LLM Graph
 
@@ -13,7 +13,7 @@
 [![Downloads](https://img.shields.io/github/downloads/N3DT8C/obsidian-llm-graph/total?style=flat-square)](https://github.com/N3DT8C/obsidian-llm-graph/releases)
 [![Obsidian](https://img.shields.io/badge/Obsidian-community%20plugin-7c3aed?style=flat-square)](https://obsidian.md)
 
-![2D-Graph-Modus in einem Template-Demo-Vault](../res/graph-demo-v8.png)
+![2D-Graph im fiktiven Template-Demo-Vault mit roten privaten, grünen öffentlichen, cyanblauen KI- und violetten Custom-Agent-Knoten](../res/graph-demo-v9.png)
 
 <sub>Screenshot: 2D-Modus in einem Template-Demo-Vault mit generischen Beispiel-Notizen — keine echten Vault-Daten. Der Template-Vault liegt im Repo unter `_template/demo-vault/` und enthält nur Demo-Inhalte.</sub>
 
@@ -52,18 +52,20 @@ Navigation in beiden Modi: **Ziehen** zum Schwenken/Verschieben, **Scrollen** zu
 
 ## 🖼️ Galerie
 
-Die Geschichte in vier Bildern — die originale Engine (Übersicht + Detail), unser neuer 2D-Standard und derselbe Vault in 3D:
+Vier Ansichten desselben fiktiven Template-Vaults — 2D, 3D, die Farbregeln und ein Detail der Custom Agents:
 
 <table>
 <tr>
-<td width="50%"><img src="../res/graph-3d.png" alt="Original 3D engine (upstream showcase, overview)"><br><sub><b>Originale 3D-Engine — Upstream-Showcase (Übersicht)</b></sub></td>
-<td width="50%"><img src="../res/graph-3d-closeup.png" alt="Original 3D engine close-up"><br><sub><b>Originale 3D-Engine — Detailansicht (Upstream-Showcase)</b></sub></td>
+<td width="50%"><img src="../res/graph-demo-v9.png" alt="Template-Demo-Vault im flachen 2D-Modus mit roten, grünen, cyanblauen und violetten Knoten"><br><sub><b>2D — Sichtbarkeit, KI und Custom-Agent-Farben</b></sub></td>
+<td width="50%"><img src="../res/graph-demo-3d-v4.png" alt="Derselbe fiktive Demo-Vault in 3D mit roten, grünen, cyanblauen und violetten Kugeln"><br><sub><b>3D — dieselben Notizen und Gruppenfarben</b></sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="../res/graph-demo-v8.png" alt="Our 2D mode (default)"><br><sub><b>Unser 2D-Modus (Standard) — Template-Demo-Vault</b></sub></td>
-<td width="50%"><img src="../res/graph-3d-ours-v3.png" alt="Our 3D mode, same demo vault"><br><sub><b>Unser 3D-Modus — derselbe Demo-Vault, Direktvergleich: gleiche Notizen, gleiche Links, andere Ansicht</b></sub></td>
+<td width="50%"><img src="../res/graph-demo-groups-v1.png" alt="Graph-Einstellungen zeigen vier Demo-Farbgruppen: privat rot, öffentlich grün, KI cyanblau und Custom Agent violett"><br><sub><b>Gruppen — vier Farbregeln in Reihenfolge</b></sub></td>
+<td width="50%"><img src="../res/graph-demo-agents-v1.png" alt="Nahaufnahme violetter Custom-Agent-Knoten zwischen cyanblauen KI-Kugeln im 3D-Demo-Graphen"><br><sub><b>Custom Agents — violetter 3D-Cluster im Detail</b></sub></td>
 </tr>
 </table>
+
+**Farbschlüssel:** Private menschliche Notizen sind rot (`#F85149`), öffentliche menschliche Notizen grün (`#3FB950`), allgemeine KI-Notizen cyanblau (`#38BDF8`) und Custom Agents violett (`#A371F7`). Im Demo steht `tag:custom-agent` zuletzt und überschreibt damit die allgemeinere Regel `wiki/ai/`. Füge einer Agent-Notiz `#custom-agent` hinzu, um sie violett zu färben; `agent: scout` im YAML-Frontmatter wählt das Roboter-Badge. Das Tag setzt die Farbe, `agent:` wählt das Badge.
 
 ---
 
@@ -110,6 +112,18 @@ Für den lokalen Test-Vault gibt es einen Helfer, der die Plugin-Dateien install
 ### Badge-Priorität
 
 Manuelles Badge (deins) → `agent:`-Markenlogo → Skills-/Custom-Agent-Ordnerregel → Mensch public/privat-Ordnerregel → generischer Agent-Ordner (`🤖`).
+
+### Demo-Farbgruppen
+
+Der Demo-Vault zeigt private menschliche Notizen rot, öffentliche menschliche Notizen grün, allgemeine KI-Notizen cyanblau und Custom Agents violett. Bei mehreren Treffern gilt die letzte Gruppe. Zum Ausprobieren füge `#custom-agent` zu einer Notiz hinzu — auch unter `wiki/ai/`. Für den Demo-Roboter ergänze `agent: scout` im YAML-Frontmatter. `agent:` legt nicht die Farbe fest.
+
+```yaml
+---
+agent: scout
+---
+
+#custom-agent
+```
 
 ---
 

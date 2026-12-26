@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate the README hero banner (docs/res/banner-v6.png).
+"""Generate the README hero banner (docs/res/banner-v7.png).
 
 Layout (left to right): the official Obsidian app icon with a
 "for Obsidian" caption (referential use only — see AGENTS.md brand
 rules; Obsidian icon: docs/res/obsidian-icon.png, unmodified pixels),
 a divider, short feature lines, and the real demo-graph screenshot
-(docs/res/graph-demo-v8.png, pane crop whose aspect matches the
-frame, so nothing is cropped) framed on the right. Our own product
+(docs/res/graph-demo-v9.png, the complete graph pane) framed on the
+right. Our own product
 tile (docs/res/icon.png) is intentionally NOT in the banner.
 No title text in the image — the H1 below the banner stays the
 single heading.
@@ -68,12 +68,14 @@ for col, text in features:
     d.text((fx + 34, fy), text, font=f_feat, fill=(210, 217, 226))
     fy += 52
 
-# Right: framed demo screenshot (frame aspect ~1.28 matches the pane
-# screenshot graph-demo-v8.png, so the whole graph fits uncropped)
-shot = Image.open(RES / "graph-demo-v8.png").convert("RGB")
+# Right: framed complete 2D demo graph pane.
+shot = Image.open(RES / "graph-demo-v9.png").convert("RGB")
 frame_w, frame_h = 640, 500
 frame_x, frame_y = W - frame_w - 60, (H - frame_h) // 2
-cover = ImageOps.fit(shot, (frame_w, frame_h), Image.LANCZOS)
+cover = Image.new("RGB", (frame_w, frame_h), (13, 17, 23))
+contained = ImageOps.contain(shot, (frame_w, frame_h), Image.Resampling.LANCZOS)
+cover.paste(contained, ((frame_w - contained.width) // 2,
+                        (frame_h - contained.height) // 2))
 mask = Image.new("L", (frame_w, frame_h), 0)
 ImageDraw.Draw(mask).rounded_rectangle([0, 0, frame_w, frame_h], 24, fill=255)
 im.paste(cover, (frame_x, frame_y), mask)
@@ -81,6 +83,6 @@ ImageDraw.Draw(im).rounded_rectangle(
     [frame_x, frame_y, frame_x + frame_w, frame_y + frame_h], 24, outline=ACCENT, width=3
 )
 
-out = RES / "banner-v6.png"
+out = RES / "banner-v7.png"
 im.save(out)
 print(f"wrote {out} ({im.size[0]}x{im.size[1]})")

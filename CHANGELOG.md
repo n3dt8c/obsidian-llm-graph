@@ -19,6 +19,19 @@ Upstream portions remain under the MIT License — see
 - Repository documentation now uses the canonical `N3DT8C` account and
   points to the clean `obsidian-llm-graph` repository.
 
+## [1.2.1] - 2026-12-26
+
+### Added
+
+- **Template demo groups and custom agents:** the fictional vault now
+  demonstrates private human notes in red, public human notes in green,
+  general AI notes in cyan, and `#custom-agent` notes in violet. Scout,
+  Scribe and Atlas show the tag-based override; `agent: scout` separately
+  selects the demo robot badge.
+- **Refreshed demo gallery:** four current template-vault panels show 2D,
+  3D, the ordered group rules and a custom-agent detail. The banner and all
+  three READMEs use the new captures and accessible color descriptions.
+
 ## [1.2.0] - 2026-12-26
 
 ### Added

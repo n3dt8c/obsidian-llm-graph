@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/res/banner-v6.png" alt="Obsidian LLM Graph" width="880">
+<img src="docs/res/banner-v7.png" alt="Obsidian LLM Graph" width="880">
 
 # Obsidian LLM Graph
 
@@ -40,18 +40,20 @@ This root README is the entry point and language switcher. The full documentatio
 
 ## Gallery
 
-From the original 3D engine (overview + close-up) to our flat 2D default — and the same demo vault back in 3D:
+The same fictional template vault in 2D and 3D, with its color rules and custom-agent cluster:
 
 <table>
 <tr>
-<td width="50%"><img src="docs/res/graph-3d.png" alt="Original 3D engine (upstream showcase, overview)"><br><sub><b>Original 3D engine — upstream showcase (overview)</b></sub></td>
-<td width="50%"><img src="docs/res/graph-3d-closeup.png" alt="Original 3D engine close-up"><br><sub><b>Original 3D engine — close-up (upstream showcase)</b></sub></td>
+<td width="50%"><img src="docs/res/graph-demo-v9.png" alt="Template demo vault in flat 2D mode, with private red, public green, AI cyan, and custom-agent violet nodes"><br><sub><b>2D — visibility, AI and custom-agent colors</b></sub></td>
+<td width="50%"><img src="docs/res/graph-demo-3d-v4.png" alt="The same fictional demo vault in 3D, with red, green, cyan and violet spheres"><br><sub><b>3D — same notes and group colors</b></sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/res/graph-demo-v8.png" alt="Our 2D mode (default)"><br><sub><b>Our 2D mode (default) — template demo vault</b></sub></td>
-<td width="50%"><img src="docs/res/graph-3d-ours-v3.png" alt="Our 3D mode, same demo vault"><br><sub><b>Our 3D mode — same demo vault, direct comparison</b></sub></td>
+<td width="50%"><img src="docs/res/graph-demo-groups-v1.png" alt="The demo graph settings show four color groups: private red, public green, AI cyan and custom-agent violet"><br><sub><b>Groups — four color rules in order</b></sub></td>
+<td width="50%"><img src="docs/res/graph-demo-agents-v1.png" alt="Close-up of violet custom-agent nodes among cyan AI spheres in the demo's 3D graph"><br><sub><b>Custom agents — violet 3D cluster detail</b></sub></td>
 </tr>
 </table>
+
+**Color key:** private human notes are red (`#F85149`); public human notes green (`#3FB950`); general AI notes cyan (`#38BDF8`); custom agents violet (`#A371F7`). In the demo, `tag:custom-agent` is last so it overrides the broader `wiki/ai/` rule. Add `#custom-agent` to an agent note for violet; `agent: scout` in YAML frontmatter selects the robot badge (the tag controls color, not the badge).
 
 **Quick install:** download `main.js`, `manifest.json`, `styles.css` from the [latest release](https://github.com/N3DT8C/obsidian-llm-graph/releases/latest) into `<vault>/.obsidian/plugins/obsidian-llm-graph/` and enable the plugin. Details: [English readme](docs/en/README.en.md) · [Deutsche Anleitung](docs/de/README.de.md).
 

@@ -72,9 +72,11 @@ turned into its own product since v1.1.0 on the upstream v1.0.5 baseline.
    never committed). The install script preserves it — never wipe a
    plugin folder without preserving `data.json` first. Only the bundled
    `_template/demo-vault/` receives `_template/demo-settings.json` on
-   first install. Keep its three groups aligned with the examples:
+   first install. Keep its four groups aligned with the examples:
    `wiki/mensch/privat/` red, `wiki/mensch/public/` green, `wiki/ai/`
-   cyan blue. Projects and ideas have no dedicated color.
+   cyan blue, then `tag:custom-agent` violet (last match wins). Projects
+   and ideas have no dedicated color. The demo maps `agent: scout` to
+   `agents/custom-robo-shades.svg` in the Node editor.
 9. **Badge/color priority is a feature, not a detail:** manual badge >
    `agent:` asset > folder rules > generic. Per-note color overrides
    (`nodeColors`) win over color groups. Keep this order when touching
@@ -154,30 +156,30 @@ node --test scripts/test-demo.mjs               # verify preset, preservation an
 - If long-form docs ever outgrow the README, revisit a docs site with
   built-in i18n (Docusaurus/VitePress) instead of more sidecar files.
 
-- Hero banner (`docs/res/banner-v6.png`) is generated — never hand-edit:
+- Hero banner (`docs/res/banner-v7.png`) is generated — never hand-edit:
   run `python3 scripts/generate-banner.py` after refreshing the 2D gallery
   panel. It composes the official Obsidian icon (`docs/res/obsidian-icon.png`,
   unmodified, referential use only, kept separate by a divider), feature
-  lines, and the framed demo screenshot (current panel-3 file named in the
-  script). No title text, no product tile in the image.
+  lines, and the framed graph crop sourced from the 2D gallery panel.
+  No title text, no product tile in the image.
 
 ## Gallery & banner refresh (agent workflow)
 
-The 4-panel gallery (root/EN/DE READMEs, 2×2: 1–2 original engine,
-3 our 2D, 4 our 3D same vault) is script-generated — the agent owns this
-chain end-to-end when the owner says “refresh the gallery”:
+The 4-panel gallery (root/EN/DE READMEs, 2×2: 2D, 3D, group rules,
+custom-agent detail, all from the fictional template vault) is
+script-generated — the agent owns this chain end-to-end when the owner
+says “refresh the gallery”:
 
 1. **Capture (GUI, the only manual-ish step):** full-screen template
    demo vault (`_template/demo-vault/`, hard rule 2 — never a real
-   vault). Panel 3: 2D mode, Fit so the *whole* graph is in frame →
-   `docs/res/raw/graph-2d.png`. Panel 4: toggle to 3D (`zoomToFit`
-   frames the cluster) → `docs/res/raw/graph-3d.png`. `docs/res/raw/`
+   vault). Capture the fitted 2D graph, 3D spheres, and the 2D view with
+   Groups open to `docs/res/raw/demo-{2d,3d,groups}.jpg`. `docs/res/raw/`
    is gitignored. If GUI window targeting is unreliable (multi-window
-   Obsidian), ask the owner for the two captures instead of looping.
-2. **Generate:** `python3 scripts/generate-gallery.py` — panels 1+2 are
-   extracted from `docs/res/showcase.gif` (frames 90/150); panels 3+4 are
-   bbox-cropped from the raw captures (pane only, margin, contain-fit).
-   Without raw captures it idempotently re-normalizes current panels.
+   Obsidian), use already verified captures or ask the owner rather than
+   looping.
+2. **Generate:** `python3 scripts/generate-gallery.py` — four panels are
+    cropped from current template-vault captures, including a violet-sphere
+    detail derived from the 3D capture. Missing source captures are errors.
    Then `python3 scripts/generate-banner.py`.
 3. **Verify:** all panels exactly 1200×800, montage visually checked
    (nothing clipped at cell edges, no stray UI artifacts), script's

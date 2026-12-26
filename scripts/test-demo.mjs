@@ -28,7 +28,7 @@ function fixture(t) {
 	};
 }
 
-test("a fresh demo matches visibility and AI paths using the plugin's group rules", async (t) => {
+async function loadDemo(t) {
 	const { cwd, install } = fixture(t);
 	const data = install(demo);
 	assert.ok(existsSync(data), "missing initial demo settings");
@@ -42,7 +42,11 @@ test("a fresh demo matches visibility and AI paths using the plugin's group rule
 		bundle: true, format: "esm", outfile,
 	});
 	const { GraphSettings, NodeGroup } = await import(outfile);
-	const settings = GraphSettings.fromStore(JSON.parse(readFileSync(data, "utf8")));
+	return { settings: GraphSettings.fromStore(JSON.parse(readFileSync(data, "utf8"))), NodeGroup };
+}
+
+test("a fresh demo matches visibility and AI paths using the plugin's group rules", async (t) => {
+	const { settings, NodeGroup } = await loadDemo(t);
 	assert.equal(settings.nodeIcons["Home.md"], "🧠");
 	assert.deepEqual(settings.nodeColors, {});
 	for (const [path, colors] of [
@@ -58,6 +62,24 @@ test("a fresh demo matches visibility and AI paths using the plugin's group rule
 	}
 });
 
+test("tagged custom agents take precedence over general AI, including new user notes", async (t) => {
+	const { settings, NodeGroup } = await loadDemo(t);
+	const color = (path, tags) => settings.groups.groups
+		.filter(group => NodeGroup.matches(group.query, { path, tags })).at(-1)?.color;
+	assert.equal(color("wiki/ai/My assistant.md", ["custom-agent"]), "#A371F7");
+	assert.equal(color("wiki/ai/My assistant.md", ["agent"]), "#38BDF8");
+	for (const path of ["AGENTS.md", "SCHEMA.md", "wiki/ai/agents/Agent Scout.md",
+		"wiki/ai/agents/Agent Scribe.md", "wiki/ai/agents/Agent Atlas.md"]) {
+		const text = readFileSync(join(demo, path), "utf8");
+		const tags = [...text.matchAll(/^#([\w-]+)$/gm)].map(match => match[1]);
+		assert.equal(color(path, tags), "#A371F7", path);
+	}
+	const scout = readFileSync(join(demo, "wiki/ai/agents/Agent Scout.md"), "utf8");
+	const key = scout.match(/^agent: (\S+)$/m)?.[1];
+	assert.equal(settings.agentAssets[key], "agents/custom-robo-shades.svg");
+	assert.ok(existsSync(join("assets", settings.agentAssets[key])));
+});
+
 test("the installer preserves local changes and never seeds another vault", (t) => {
 	const { cwd, install } = fixture(t);
 	const other = "another folder/demo-vault";
@@ -71,16 +93,25 @@ test("the installer preserves local changes and never seeds another vault", (t) 
 	}
 });
 
-test("demo links resolve and each group has visible examples beyond brand icons", () => {
+test("demo links resolve, all notes are browsable from Home and groups have visible examples", () => {
 	const paths = readdirSync(demo, { recursive: true }).filter(p => p.endsWith(".md"));
 	const names = new Set(paths.map(p => p.split("/").pop().slice(0, -3)));
 	assert.equal(names.size, paths.length, "ambiguous demo note names");
+	const links = new Map();
 	for (const path of paths) {
 		const text = readFileSync(join(demo, path), "utf8");
+		const targets = [];
 		for (const [, target] of text.matchAll(/\[\[([^\]|#]+)/g)) {
 			assert.ok(names.has(target), `${path} → ${target}`);
+			targets.push(target);
 		}
+		links.set(path.split("/").pop().slice(0, -3), targets);
 	}
+	const reachable = new Set(["Home"]);
+	for (const note of reachable) {
+		for (const target of links.get(note)) reachable.add(target);
+	}
+	assert.deepEqual([...names].filter(name => !reachable.has(name)), [], "unreachable from Home");
 	for (const folder of ["wiki/mensch/privat/", "wiki/mensch/public/", "wiki/ai/concepts/"]) {
 		const examples = paths.filter(p => p.startsWith(folder) && !p.includes("/agent-skills/")
 			&& !/^agent:/m.test(readFileSync(join(demo, p), "utf8")));

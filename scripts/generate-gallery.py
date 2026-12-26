@@ -1,104 +1,70 @@
 #!/usr/bin/env python3
-"""Generate all 4 gallery panels (1200x800 each) for the READMEs.
-
-Panel 1+2 (original engine): frames 90/150 extracted from the upstream
-showcase GIF (docs/res/showcase.gif) - fully reproducible from repo files.
-Panel 3+4 (our 2D/3D): composed from raw full-screen captures. Drop fresh
-captures at docs/res/raw/graph-2d.png and docs/res/raw/graph-3d.png
-(template demo vault, graph fitted / zoomToFit, Obsidian full-screen),
-then run this script. Without raw captures it re-normalizes the current
-panel files in place (idempotent).
-
-Cache-busting: to force new URLs on GitHub, bump PANEL_2D/PANEL_3D names
-here, rename outputs accordingly, and update README references (the script
-checks that all three READMEs reference the current filenames).
-
-Usage: python3 scripts/generate-gallery.py
-"""
+"""Generate the four current template-demo gallery panels (1200x800)."""
 from pathlib import Path
-import numpy as np
-from PIL import Image
+
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "docs" / "res"
 RAW = RES / "raw"
 TARGET = (1200, 800)
-PANEL_1 = "graph-3d.png"            # upstream showcase, overview
-PANEL_2 = "graph-3d-closeup.png"    # upstream showcase, close-up
-PANEL_3 = "graph-demo-v8.png"       # our 2D (default)
-PANEL_4 = "graph-3d-ours-v3.png"    # our 3D, same vault
+PANELS = [
+    ("demo-groups.jpg", "graph-demo-v9.png", None, False),
+    ("demo-3d.jpg", "graph-demo-3d-v4.png", None, False),
+    # Enlarge the four ordered rules from the same real 2D capture.
+    ("demo-groups.jpg", "graph-demo-groups-v1.png",
+     (0.78, 0.12, 1.0, 0.60), True),
+    # A detail of the 3D agent cluster from the same real 3D capture.
+    ("demo-3d.jpg", "graph-demo-agents-v1.png",
+     (0.12, 0.10, 0.99, 0.90), False),
+]
 
 
-def contain(im, bg):
-    scale = min(TARGET[0] / im.size[0], TARGET[1] / im.size[1])
-    nw, nh = int(im.size[0] * scale), int(im.size[1] * scale)
-    canvas = Image.new("RGB", TARGET, bg)
-    canvas.paste(im.resize((nw, nh), Image.LANCZOS),
-                 ((TARGET[0] - nw) // 2, (TARGET[1] - nh) // 2))
-    return canvas
-
-
-def from_showcase(frame_idx, dst):
-    gif = Image.open(RES / "showcase.gif")
-    gif.seek(frame_idx)
-    # graph pane area of the 800x444 showcase window
-    crop = gif.convert("RGB").crop((225, 55, 800, 435))
-    crop.resize(TARGET, Image.LANCZOS).save(dst, optimize=True)
-    print(f"{dst.name}: showcase frame {frame_idx}")
-
-
-def from_raw_capture(src, dst):
-    """Full-screen Obsidian capture -> pane crop -> content bbox -> 1200x800."""
+def from_capture(src, dst, region, full_screen=False):
     im = Image.open(src).convert("RGB")
     w, h = im.size
-    # pane only: exclude sidebar (left ~20.6%), tab/header (top),
-    # gear icon (right strip) and bottom edge artifacts
-    pane = im.crop((int(w * 0.206), int(h * 0.14), int(w * 0.97), h - 70))
-    mask = np.asarray(pane.convert("L")) > 55
-    ys, xs = np.where(mask)
-    pad = 80
-    box = (max(0, int(xs.min()) - pad), max(0, int(ys.min()) - pad),
-           min(pane.size[0], int(xs.max()) + pad),
-           min(pane.size[1], int(ys.max()) + pad))
+    # Keep full width only for the settings detail, including its right edge.
+    # Keep the graph canvas only; the settings overlay starts just beyond it.
+    pane = (im if full_screen else
+            im.crop((int(w * 0.206), int(h * 0.14), int(w * 0.79), h - 70)))
+    if region:
+        x1, y1, x2, y2 = region
+        pw, ph = pane.size
+        pane = pane.crop((int(pw * x1), int(ph * y1),
+                          int(pw * x2), int(ph * y2)))
     bg = pane.getpixel((10, 10))
-    contain(pane.crop(box), bg).save(dst, optimize=True)
-    print(f"{dst.name}: composed from raw capture {src.name}")
-
-
-def normalize_in_place(path):
-    im = Image.open(path).convert("RGB")
-    if im.size != TARGET:
-        contain(im, im.getpixel((5, 5))).save(path, optimize=True)
-    print(f"{path.name}: normalized (no raw capture)")
+    fitted = ImageOps.pad(pane, TARGET, method=Image.Resampling.LANCZOS,
+                          color=bg, centering=(0.5, 0.5))
+    fitted.save(dst, optimize=True)
+    print(f"{dst.name}: {src.name}" + (" (detail crop)" if region else ""))
 
 
 def check_readmes():
-    names = [PANEL_1, PANEL_2, PANEL_3, PANEL_4]
+    names = [name for _, name, _, _ in PANELS]
     ok = True
     for readme in [ROOT / "README.md", ROOT / "docs/en/README.en.md",
                    ROOT / "docs/de/README.de.md"]:
         text = readme.read_text()
-        if not all(n in text for n in names):
+        missing = [name for name in names if name not in text]
+        if missing:
             ok = False
-            print(f"WARNING: {readme.relative_to(ROOT)} does not reference "
-                  f"all current panel filenames")
+            print(f"WARNING: {readme.relative_to(ROOT)} missing {missing}")
     return ok
 
 
 def main():
-    from_showcase(90, RES / PANEL_1)
-    from_showcase(150, RES / PANEL_2)
-    for raw_name, panel in [("graph-2d.png", PANEL_3), ("graph-3d.png", PANEL_4)]:
-        raw, dst = RAW / raw_name, RES / panel
-        if raw.exists():
-            from_raw_capture(raw, dst)
-        else:
-            normalize_in_place(dst)
-    for name in [PANEL_1, PANEL_2, PANEL_3, PANEL_4]:
+    for raw, panel, region, full_screen in PANELS:
+        src, dst = RAW / raw, RES / panel
+        if not src.is_file():
+            raise FileNotFoundError(f"Missing template-vault capture: {src}")
+        from_capture(src, dst, region, full_screen)
+    for _, name, _, _ in PANELS:
         size = Image.open(RES / name).size
         assert size == TARGET, f"{name} is {size}, expected {TARGET}"
     readmes_ok = check_readmes()
     print("all 4 panels:", TARGET, "| README references ok:", readmes_ok)
+    if not readmes_ok:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

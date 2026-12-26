@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-llm-graph",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"description": "Graph for Obsidian with flat 2D mode, emoji badges, agent branding and a node editor (fork)",
 	"main": "main.js",
 	"scripts": {

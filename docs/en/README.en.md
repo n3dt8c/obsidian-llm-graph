@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../res/banner-v6.png" alt="Obsidian LLM Graph" width="880">
+<img src="../res/banner-v7.png" alt="Obsidian LLM Graph" width="880">
 
 # Obsidian LLM Graph
 
@@ -13,7 +13,7 @@
 [![Downloads](https://img.shields.io/github/downloads/N3DT8C/obsidian-llm-graph/total?style=flat-square)](https://github.com/N3DT8C/obsidian-llm-graph/releases)
 [![Obsidian](https://img.shields.io/badge/Obsidian-community%20plugin-7c3aed?style=flat-square)](https://obsidian.md)
 
-![2D graph mode in a template demo vault](../res/graph-demo-v8.png)
+![2D graph mode in the fictional template demo vault, showing red private notes, green public notes, cyan AI notes and violet custom agents](../res/graph-demo-v9.png)
 
 <sub>Screenshot: 2D mode in a template demo vault with generic example notes — no real vault data. The template vault used for screenshots lives in `_template/demo-vault/` and contains only demo content.</sub>
 
@@ -52,18 +52,20 @@ Navigation in both modes: **drag** to pan/move nodes, **scroll** to zoom (anchor
 
 ## 🖼️ Gallery
 
-The story in four shots — the original engine (overview + close-up), our new 2D default, and the same vault in 3D:
+Four views of the same fictional template vault — 2D, 3D, its color rules and a custom-agent detail:
 
 <table>
 <tr>
-<td width="50%"><img src="../res/graph-3d.png" alt="Original 3D engine (upstream showcase, overview)"><br><sub><b>Original 3D engine — upstream showcase (overview)</b></sub></td>
-<td width="50%"><img src="../res/graph-3d-closeup.png" alt="Original 3D engine close-up"><br><sub><b>Original 3D engine — close-up (upstream showcase)</b></sub></td>
+<td width="50%"><img src="../res/graph-demo-v9.png" alt="Template demo vault in flat 2D mode with red, green, cyan and violet nodes"><br><sub><b>2D — visibility, AI and custom-agent colors</b></sub></td>
+<td width="50%"><img src="../res/graph-demo-3d-v4.png" alt="The same fictional demo vault in 3D with red, green, cyan and violet spheres"><br><sub><b>3D — same notes and group colors</b></sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="../res/graph-demo-v8.png" alt="Our 2D mode (default)"><br><sub><b>Our 2D mode (default) — template demo vault</b></sub></td>
-<td width="50%"><img src="../res/graph-3d-ours-v3.png" alt="Our 3D mode, same demo vault"><br><sub><b>Our 3D mode — same demo vault, direct comparison: same notes, same links, different view</b></sub></td>
+<td width="50%"><img src="../res/graph-demo-groups-v1.png" alt="Graph settings show the four demo color groups: private red, public green, AI cyan and custom-agent violet"><br><sub><b>Groups — four color rules in order</b></sub></td>
+<td width="50%"><img src="../res/graph-demo-agents-v1.png" alt="Close-up of violet custom-agent nodes among cyan AI spheres in the demo's 3D graph"><br><sub><b>Custom agents — violet 3D cluster detail</b></sub></td>
 </tr>
 </table>
+
+**Color key:** private human notes are red (`#F85149`); public human notes green (`#3FB950`); general AI notes cyan (`#38BDF8`); custom agents violet (`#A371F7`). In the demo, `tag:custom-agent` is last, so it takes precedence over the broader `wiki/ai/` rule. Add `#custom-agent` to an agent note to color it violet; `agent: scout` in YAML frontmatter selects the robot badge. The tag sets color; `agent:` selects a badge.
 
 ---
 
@@ -110,6 +112,18 @@ For the local workspace test vault there is a helper that installs the plugin fi
 ### Badge priority
 
 Manual badge (yours) → `agent:` brand logo → skills / custom-agent folder rule → human public/private folder rule → generic agent folder (`🤖`).
+
+### Demo color groups
+
+The demo vault shows private human notes in red, public human notes in green, general AI notes in cyan, and custom agents in violet. The last matching group wins. To try it, add `#custom-agent` to a note (including one under `wiki/ai/`). To use the demo robot, add `agent: scout` to that note's YAML frontmatter. `agent:` does not set the color.
+
+```yaml
+---
+agent: scout
+---
+
+#custom-agent
+```
 
 ---
 

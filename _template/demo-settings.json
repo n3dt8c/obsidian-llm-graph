@@ -3,11 +3,15 @@
     "groups": [
       { "query": "wiki/mensch/privat/", "color": "#F85149" },
       { "query": "wiki/mensch/public/", "color": "#3FB950" },
-      { "query": "wiki/ai/", "color": "#38BDF8" }
+      { "query": "wiki/ai/", "color": "#38BDF8" },
+      { "query": "tag:custom-agent", "color": "#A371F7" }
     ]
   },
   "nodeIcons": {
     "Home.md": "🧠"
+  },
+  "agentAssets": {
+    "scout": "agents/custom-robo-shades.svg"
   },
   "display": {
     "nodeSize": 5,
