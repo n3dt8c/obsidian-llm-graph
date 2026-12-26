@@ -65,6 +65,11 @@ Four views of the same fictional template vault — 2D, 3D, its color rules and 
 </tr>
 </table>
 
+<p align="center">
+<img src="../res/showcase.gif" alt="Animated original upstream graph showcase from Alex's public vault, shown as a historical comparison" width="800"><br>
+<sub><b>Historical upstream showcase — animated GIF from Alex's public vault (comparison only)</b></sub>
+</p>
+
 **Color key:** private human notes are red (`#F85149`); public human notes green (`#3FB950`); general AI notes cyan (`#38BDF8`); custom agents violet (`#A371F7`). In the demo, `tag:custom-agent` is last, so it takes precedence over the broader `wiki/ai/` rule. Add `#custom-agent` to an agent note to color it violet; `agent: scout` in YAML frontmatter selects the robot badge. The tag sets color; `agent:` selects a badge.
 
 ---

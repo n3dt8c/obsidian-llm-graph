@@ -53,6 +53,11 @@ The same fictional template vault in 2D and 3D, with its color rules and custom-
 </tr>
 </table>
 
+<p align="center">
+<img src="docs/res/showcase.gif" alt="Animated original upstream graph showcase from Alex's public vault, shown as a historical comparison" width="800"><br>
+<sub><b>Historical upstream showcase — animated GIF from Alex's public vault (comparison only)</b></sub>
+</p>
+
 **Color key:** private human notes are red (`#F85149`); public human notes green (`#3FB950`); general AI notes cyan (`#38BDF8`); custom agents violet (`#A371F7`). In the demo, `tag:custom-agent` is last so it overrides the broader `wiki/ai/` rule. Add `#custom-agent` to an agent note for violet; `agent: scout` in YAML frontmatter selects the robot badge (the tag controls color, not the badge).
 
 **Quick install:** download `main.js`, `manifest.json`, `styles.css` from the [latest release](https://github.com/N3DT8C/obsidian-llm-graph/releases/latest) into `<vault>/.obsidian/plugins/obsidian-llm-graph/` and enable the plugin. Details: [English readme](docs/en/README.en.md) · [Deutsche Anleitung](docs/de/README.de.md).

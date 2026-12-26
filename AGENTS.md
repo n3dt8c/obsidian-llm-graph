@@ -41,9 +41,11 @@ turned into its own product since v1.1.0 on the upstream v1.0.5 baseline.
 1. **No commit / push / tag / release without the owner's explicit
    instruction in that moment.** Preparing changes locally is fine;
    publishing is the owner's call.
-2. **Never screenshot a real vault.** Screenshots come only from
-   `_template/demo-vault/` (generic example
-   notes). This was violated once by mistake — never again.
+2. **Never screenshot a real vault.** New screenshots come only from
+   `_template/demo-vault/` (generic example notes). Sole historical
+   exception: the already-tracked `docs/res/showcase.gif` is a public
+   upstream showcase from Alex's vault; it may appear only as a clearly
+   labeled historical comparison, never as a source for new captures.
 3. **`main.js` is generated — never edit it.** Edit `src/`, then
    `npm run build`. It is gitignored; release assets are built
    artifacts.
@@ -165,10 +167,12 @@ node --test scripts/test-demo.mjs               # verify preset, preservation an
 
 ## Gallery & banner refresh (agent workflow)
 
-The 4-panel gallery (root/EN/DE READMEs, 2×2: 2D, 3D, group rules,
-custom-agent detail, all from the fictional template vault) is
-script-generated — the agent owns this chain end-to-end when the owner
-says “refresh the gallery”:
+The four-panel current gallery (root/EN/DE READMEs, 2×2: 2D, 3D, group
+rules, custom-agent detail, all from the fictional template vault) is
+script-generated. The READMEs also show `docs/res/showcase.gif` as a
+separate, clearly labeled historical upstream comparison; it is the sole
+exception to the template-vault screenshot rule. The agent owns this
+chain end-to-end when the owner says “refresh the gallery”:
 
 1. **Capture (GUI, the only manual-ish step):** full-screen template
    demo vault (`_template/demo-vault/`, hard rule 2 — never a real

@@ -65,6 +65,11 @@ Vier Ansichten desselben fiktiven Template-Vaults — 2D, 3D, die Farbregeln und
 </tr>
 </table>
 
+<p align="center">
+<img src="../res/showcase.gif" alt="Animierte historische Upstream-Graph-Demo aus Alex' öffentlichem Vault als Vergleich" width="800"><br>
+<sub><b>Historische Upstream-Showcase — animiertes GIF aus Alex' öffentlichem Vault (nur zum Vergleich)</b></sub>
+</p>
+
 **Farbschlüssel:** Private menschliche Notizen sind rot (`#F85149`), öffentliche menschliche Notizen grün (`#3FB950`), allgemeine KI-Notizen cyanblau (`#38BDF8`) und Custom Agents violett (`#A371F7`). Im Demo steht `tag:custom-agent` zuletzt und überschreibt damit die allgemeinere Regel `wiki/ai/`. Füge einer Agent-Notiz `#custom-agent` hinzu, um sie violett zu färben; `agent: scout` im YAML-Frontmatter wählt das Roboter-Badge. Das Tag setzt die Farbe, `agent:` wählt das Badge.
 
 ---
