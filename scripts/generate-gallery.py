@@ -39,6 +39,14 @@ def from_capture(src, dst, region, full_screen=False):
     print(f"{dst.name}: {src.name}" + (" (detail crop)" if region else ""))
 
 
+def normalize_existing(path):
+    im = Image.open(path).convert("RGB")
+    fitted = ImageOps.pad(im, TARGET, method=Image.Resampling.LANCZOS,
+                          color=im.getpixel((0, 0)), centering=(0.5, 0.5))
+    fitted.save(path, optimize=True)
+    print(f"{path.name}: kept checked-in panel (raw capture unavailable)")
+
+
 def check_readmes():
     names = [name for _, name, _, _ in PANELS]
     ok = True
@@ -55,9 +63,12 @@ def check_readmes():
 def main():
     for raw, panel, region, full_screen in PANELS:
         src, dst = RAW / raw, RES / panel
-        if not src.is_file():
-            raise FileNotFoundError(f"Missing template-vault capture: {src}")
-        from_capture(src, dst, region, full_screen)
+        if src.is_file():
+            from_capture(src, dst, region, full_screen)
+        elif dst.is_file():
+            normalize_existing(dst)
+        else:
+            raise FileNotFoundError(f"Missing capture and checked-in panel: {src}, {dst}")
     for _, name, _, _ in PANELS:
         size = Image.open(RES / name).size
         assert size == TARGET, f"{name} is {size}, expected {TARGET}"

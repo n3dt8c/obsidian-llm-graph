@@ -179,7 +179,8 @@ says “refresh the gallery”:
    looping.
 2. **Generate:** `python3 scripts/generate-gallery.py` — four panels are
     cropped from current template-vault captures, including a violet-sphere
-    detail derived from the 3D capture. Missing source captures are errors.
+    detail derived from the 3D capture. If gitignored raw captures are
+    absent in a clean checkout, it normalizes the checked-in current panels.
    Then `python3 scripts/generate-banner.py`.
 3. **Verify:** all panels exactly 1200×800, montage visually checked
    (nothing clipped at cell edges, no stray UI artifacts), script's

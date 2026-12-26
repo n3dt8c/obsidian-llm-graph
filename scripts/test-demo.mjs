@@ -118,3 +118,30 @@ test("demo links resolve, all notes are browsable from Home and groups have visi
 		assert.ok(examples.length >= 2, `not enough visible examples in ${folder}`);
 	}
 });
+
+test("gallery generator uses checked-in panels when ignored raw captures are absent", (t) => {
+	const cwd = mkdtempSync(join(tmpdir(), "graph gallery "));
+	t.after(() => rmSync(cwd, { recursive: true, force: true }));
+	mkdirSync(join(cwd, "scripts"), { recursive: true });
+	mkdirSync(join(cwd, "docs/res"), { recursive: true });
+	mkdirSync(join(cwd, "docs/en"), { recursive: true });
+	mkdirSync(join(cwd, "docs/de"), { recursive: true });
+	copyFileSync(resolve("scripts/generate-gallery.py"), join(cwd, "scripts/generate-gallery.py"));
+	const panels = [
+		"graph-demo-v9.png",
+		"graph-demo-3d-v4.png",
+		"graph-demo-groups-v1.png",
+		"graph-demo-agents-v1.png",
+	];
+	for (const panel of panels) {
+		copyFileSync(join("docs/res", panel), join(cwd, "docs/res", panel));
+	}
+	for (const readme of ["README.md", "docs/en/README.en.md", "docs/de/README.de.md"]) {
+		writeFileSync(join(cwd, readme), panels.join("\n"));
+	}
+	const output = execFileSync("python3", ["scripts/generate-gallery.py"], {
+		cwd,
+		encoding: "utf8",
+	});
+	assert.match(output, /README references ok: True/);
+});
