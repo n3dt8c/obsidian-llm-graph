@@ -1,0 +1,222 @@
+.graph-3d-view .tree-item.is-collapsed > .tree-item-children {
+	display: none;
+	visibility: hidden;
+}
+
+.graph-3d-view {
+	padding: 0 !important;
+	position: relative;
+	overflow: hidden !important;
+}
+
+.graph-3d-view .graph-controls.is-collapsed > .graph-control-section {
+	display: none;
+	visibility: hidden;
+}
+.graph-3d-view .graph-controls:hover > .control-buttons {
+	opacity: 0.5;
+}
+
+.graph-3d-view .graph-controls > .control-buttons:hover {
+	opacity: 1;
+}
+
+.graph-3d-view .graph-controls > .control-buttons {
+	float: right;
+	margin-right: 0;
+	opacity: 0;
+}
+
+.graph-3d-view .hidden {
+	display: none;
+	visibility: hidden;
+}
+
+.graph-3d-view .control-buttons {
+	display: block;
+}
+
+.graph-3d-view .control-buttons > * {
+	display: inline-block;
+	margin: 0;
+}
+
+.graph-3d-view .graph-settings-view > .clickable-icon {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+}
+
+.graph-3d-view .node-label {
+	color: var(--text-normal);
+}
+
+/* LLM-Wiki layer: settings as a full-view overlay above both canvases.
+   Must NOT be position:relative in normal flow: the 3D renderer wrap
+   fills the whole view height, so a flow container after it (and its
+   absolutely positioned gear/panel children) would land below the fold
+   and be clipped in 3D mode. Inset overlay + pointer-events:none keeps
+   the gear anchored top-right in 2D and 3D alike. */
+.graph-3d-view .graph-settings-view {
+	position: absolute;
+	inset: 0;
+	z-index: 10;
+	pointer-events: none;
+}
+
+.graph-3d-view .graph-settings-view > .clickable-icon,
+.graph-3d-view .graph-settings-view .graph-controls {
+	pointer-events: auto;
+}
+
+/* LLM-Wiki layer: 2D/3D mode toggle (top-left overlay) */
+.graph-3d-view .llm-graph-mode-toggle {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	z-index: 20;
+	min-width: 34px;
+	padding: 2px 8px;
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+}
+
+.graph-3d-view .llm-graph-mode-toggle.is-active {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+/* LLM-Wiki layer: emoji picker popup for node badges (2D mode) */
+.graph-3d-view .llm-emoji-picker {
+	position: absolute;
+	z-index: 30;
+	width: 236px;
+	padding: 10px;
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	box-shadow: var(--shadow-s);
+}
+
+.graph-3d-view .llm-emoji-picker-title {
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-semibold);
+	margin-bottom: 6px;
+	padding-right: 20px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.graph-3d-view .llm-emoji-picker-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+}
+
+.graph-3d-view .llm-emoji-picker-btn {
+	font-size: 19px;
+	line-height: 1.2;
+	width: 27px;
+	height: 32px;
+	padding: 2px 0;
+	background: transparent;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.graph-3d-view .llm-emoji-picker-btn:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.graph-3d-view .llm-emoji-picker-row {
+	display: flex;
+	gap: 6px;
+	margin-top: 8px;
+	align-items: center;
+}
+
+.graph-3d-view .llm-emoji-picker-input {
+	display: block;
+	width: 100%;
+	margin-top: 8px;
+	font-size: var(--font-ui-small);
+}
+
+.graph-3d-view .llm-emoji-picker-hint {
+	margin-top: 5px;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	white-space: nowrap;
+}
+
+.graph-3d-view .llm-emoji-picker-system {
+	display: block;
+	width: 100%;
+	margin-top: 8px;
+	padding: 6px 8px;
+	font-weight: var(--font-semibold);
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-radius: 6px;
+}
+
+.graph-3d-view .llm-emoji-picker-remove {
+	font-size: var(--font-ui-small);
+	white-space: nowrap;
+}
+
+.graph-3d-view .llm-emoji-picker-close {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	padding: 2px;
+}
+
+.graph-3d-view .scene-nav-info {
+	display: none;
+	visibility: hidden;
+}
+
+/* Node editor section (emoji badges / node colors / agent assets) */
+.llm-node-editor-row {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	margin: 4px 0;
+}
+
+.llm-node-editor-row input[type="text"] {
+	min-width: 0;
+	flex: 1;
+}
+
+.llm-node-editor-row input.llm-node-editor-emoji {
+	flex: 0 0 64px;
+	text-align: center;
+}
+
+.llm-node-editor-debug {
+	opacity: 0.7;
+	font-size: var(--font-ui-small);
+}
+
+/* Settings panel as a readable overlay card (top-right, below the gear).
+   Fixes the inherited flow layout where the controls rendered off-panel. */
+.graph-3d-view .graph-controls {
+	position: absolute;
+	top: 44px;
+	right: 8px;
+	width: 340px;
+	max-width: calc(100% - 16px);
+	max-height: 70vh;
+	overflow-y: auto;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	box-shadow: var(--shadow-s);
+	padding: 10px;
+	z-index: 30;
+}

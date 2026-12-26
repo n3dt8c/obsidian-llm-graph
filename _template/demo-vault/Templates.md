@@ -1,0 +1,5 @@
+# Templates
+
+- [[Writing]]
+- [[Archive]]
+- [[Home]]

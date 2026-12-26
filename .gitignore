@@ -1,0 +1,49 @@
+# vscode
+.vscode 
+
+# Intellij
+*.iml
+.idea
+
+# npm
+node_modules
+
+# Don't include the compiled main.js file in the repo.
+# They should be uploaded to GitHub releases instead.
+main.js
+
+# Exclude sourcemaps
+*.map
+
+# obsidian
+data.json
+
+# Exclude macOS Finder (System Explorer) View States
+.DS_Store
+
+.obsidian
+# generated SVG preview thumbnails (dev only, not shipped)
+assets/**/*.svg.png
+
+# local planning (not tracked)
+TODO.md
+ROADMAP.md
+
+# Template demo vault: track its curated .obsidian config (not workspace state)
+!_template/demo-vault/.obsidian/
+!_template/demo-vault/.obsidian/appearance.json
+!_template/demo-vault/.obsidian/community-plugins.json
+!_template/demo-vault/.obsidian/plugins/
+!_template/demo-vault/.obsidian/plugins/llm-3d-graph/
+!_template/demo-vault/.obsidian/plugins/llm-3d-graph/data.json
+!_template/demo-vault/.obsidian/plugins/llm-3d-graph/manifest.json
+!_template/demo-vault/.obsidian/plugins/llm-3d-graph/styles.css
+_template/demo-vault/.obsidian/workspace*.json
+_template/demo-vault/.obsidian/app.json
+_template/demo-vault/.obsidian/core-plugins.json
+
+# raw gallery captures (script inputs, not shipped)
+docs/res/raw/
+
+# plugin hot-reload marker (touched by copy_to_vault.sh)
+.hotreload

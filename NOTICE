@@ -1,0 +1,21 @@
+Obsidian LLM Graph
+Copyright (C) 2026 N3DT8C
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, version 3 (see LICENSE).
+
+The copyright holder alternatively offers the fork code under a separate
+commercial license instead of the AGPL terms; see LICENSING.md. A
+commercial license is granted only by written agreement (see LICENSING.md);
+nothing in this NOTICE grants it automatically. Upstream MIT portions are
+unaffected (see below).
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+Upstream portions of this fork were originally released under the
+MIT License (Copyright (c) 2022 Alexander Weichart); see
+docs/licenses/LICENSE-MIT-upstream.txt for that notice.

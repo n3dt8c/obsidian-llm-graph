@@ -1,0 +1,4 @@
+# Translated READMEs are documentation, not code — keep language stats honest
+README.*.md linguist-documentation=true
+_template/** linguist-documentation=true
+docs/** linguist-documentation=true

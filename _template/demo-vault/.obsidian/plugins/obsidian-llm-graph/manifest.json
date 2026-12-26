@@ -1,0 +1,10 @@
+{
+	"id": "obsidian-llm-graph",
+	"name": "Obsidian LLM Graph",
+	"version": "1.2.0",
+	"minAppVersion": "0.15.0",
+	"description": "Graph for Obsidian with flat 2D mode, emoji badges, agent branding and a node editor (fork)",
+	"author": "N3DT8C",
+	"authorUrl": "https://github.com/N3DT8C",
+	"isDesktopOnly": false
+}
